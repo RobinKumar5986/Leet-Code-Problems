@@ -3,8 +3,6 @@ class Solution {
         int day = 1;
         int sum = 0;
         for(int ele : weights){
-            if(ele > w)
-                return false;
             if(sum + ele > w){
                 day++;
                 sum = 0;
@@ -19,7 +17,7 @@ class Solution {
         int lo = 1;
         int hi = 0;
         for (int w : weights) {
-            lo = Math.min(lo,w);
+            lo = Math.max(lo,w);
             hi += w;
         }
         int ans = Integer.MAX_VALUE; // minimize the ans
