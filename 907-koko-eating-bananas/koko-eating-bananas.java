@@ -1,15 +1,15 @@
 class Solution {
     boolean canEatAll(int[] banana, int k, int h) {
-        int ind = banana.length-1;
+        int ind = 0;
         int time = 0;
-        while(ind >= 0) {
+        while(ind < banana.length) {
             time += banana[ind]/k;
             if(banana[ind]%k != 0)time++;
             
             if(time > h)
                 return false;
             
-            ind--;
+            ind++;
         }
         return true;
     }
