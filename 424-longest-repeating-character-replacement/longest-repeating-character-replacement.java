@@ -19,13 +19,9 @@ class Solution {
         return len;
     }
     public int characterReplacement(String s, int k) {
-        boolean[] seen = new boolean[26];
         int ans = 0;
-        for(int i = 0; i < s.length(); i++){
-            char c = s.charAt(i);
-            if(seen[c-'A'])
-                continue;
-            seen[c-'A'] = true;
+        for(int i = 0; i < 26; i++){
+            char c =  (char)(i + 'A');
             int len = maxlen(c,k,s);
             ans = Math.max(ans,len);
         }
